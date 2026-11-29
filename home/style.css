@@ -772,3 +772,113 @@ body {
     }
 
 }
+
+/* ===== CARROSSEL DA GALERIA ===== */
+.carrossel {
+    position: relative;
+    margin-top: 40px;
+}
+
+.carrossel-janela {
+    overflow: hidden;          /* esconde os slides que estão fora */
+}
+
+.carrossel-trilho {
+    display: flex;
+    transition: transform 0.5s ease;
+}
+
+.slide {
+    min-width: 100%;           /* cada slide ocupa a largura toda */
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* placeholder enquanto não tem foto */
+.foto-vazia {
+    background-color: #E4E6E9;
+    border: 1px dashed var(--cor-texto-secundario);
+    border-radius: 8px;
+    min-height: 190px;
+}
+
+/* setas */
+.seta {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 2;
+    width: 40px;
+    height: 40px;
+    border: none;
+    border-radius: 50%;
+    background-color: var(--cor-texto-secundario);
+    color: white;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.seta i {
+    color: white;
+}
+
+.seta:hover {
+    background-color: var(--cor-texto-primario);
+}
+
+/* bolinhas */
+.bolinhas {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 30px;
+}
+
+.bolinha {
+    width: 10px;
+    height: 10px;
+    border: none;
+    border-radius: 50%;
+    background-color: #b9bdc4;
+    cursor: pointer;
+    padding: 0;
+}
+
+.bolinha.ativa {
+    background-color: var(--cor-texto-secundario);
+    transform: scale(1.4);
+}
+
+/* área que guarda as setas + fotos */
+.carrossel-area {
+    position: relative;
+    padding: 0 56px;
+}
+
+.seta-esq { left: 0; }
+.seta-dir { right: 0; }
+
+/* fotos preenchendo a largura toda */
+.slide .linha {
+    flex-wrap: nowrap;
+}
+
+.slide .linha img,
+.slide .linha .foto-vazia {
+    height: 300px;
+    min-width: 0;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.slide .grande  { flex: 2; }
+.slide .pequeno { flex: 1; }
+
+@media (max-width: 900px) {
+    .carrossel-area {
+        padding: 0 44px;
+    }
+}
