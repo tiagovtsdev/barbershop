@@ -1,23 +1,11 @@
 /* variáveis de cores e fontes */
 :root {
-    /* cores dos textos */
-    --cor-texto-primario: #0a0d14;
-    --cor-texto-secundario: #5c616c;
-    --invertido-cor-texto-primario: #f5f2eb;
-    --invertido-cor-texto-secundario: #a39e93;
-    
-    /* cores de fundo */
     --cor-primaria: #F4F5F6;
-    --cor-secundaria: #f5f2eb;
-    --invertido-cor-primaria: #0b0a09;
-    --invertido-cor-secundaria: #0A0D14;
-    
-    /* fonte dos textos */
-    --fonte-principal: "Merriweather", serif;
+    --cor-secundaria: #F5F2EB;
+    --fonte-principal: "Merriweather", sans-serif;
     --fonte-secundaria: "Lato", sans-serif;
-
-    /* cores do layout */
-    --cor-botao: #5C616C;
+    --cor-texto-primario: #0A0D14;
+    --cor-texto-secundario: #5C616C;
 }
 
 * {
@@ -30,37 +18,21 @@ body {
     display: flex;
     flex-direction: column;
     min-height: 100vh;
+    background-color: var(--cor-primaria);
 }
 
-/* tipografia */
-.h1-omelhor {
+h1, .corte-ia, .corte-custo, .corte-preco, .corte-prazo, .corte-tempo {
     font-family: var(--fonte-principal);
-    color: var(--invertido-cor-texto-primario);
+    color: var(--cor-texto-primario);
 }
 
-.h1-cidade {
-    color: var(--invertido-cor-texto-secundario);
-}
-
-.paragrafo1, button, a {
+p, h2, h3, h4, button, .social-text, .footer-left-texts {
     font-family: var(--fonte-secundaria);
-    color: var(--invertido-cor-texto-primario);
-}
-
-/* header e links */
-.titulo-header {
-    color: var(--invertido-cor-texto-primario);
-}
-
-.central-section button {
-    text-decoration: none;
-    background-color: transparent;
-    padding: 0;
+    color: var(--cor-texto-secundario);
 }
 
 .central-section a {
     text-decoration: none;
-    color: inherit;
 }
 
 .main-servicos {
